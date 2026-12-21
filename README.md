@@ -79,9 +79,10 @@ vm dl <file|dir>     vm reset [-y]
 ```
 
 The page also sends the clock, time zone, entropy and browser info at
-start, saves the machine to IndexedDB (gzip, 512 MB limit for everything,
-autosave when the tab is hidden or after 20 s of quiet at the prompt) and
-uploads files dropped onto the page into the shell's current directory.
+start, saves the machine to IndexedDB on `vm save` (gzip, 512 MB limit for
+everything; every visit starts a fresh machine unless one was saved, and the
+`autosave` setting, off by default, saves when the tab is hidden or after
+20 s of quiet at the prompt) and uploads files dropped onto the page into the shell's current directory.
 
 **Experimental:** `kernel/kvmd/b0tn3t-vmd.c` is the same `vmd` as a built-in
 kernel driver (a line discipline on hvc1 and `/dev/vmd`); `make kvmd`

@@ -70,7 +70,7 @@ const SCHEMA = {
 export function defaults(touch = false) {
   return {
     theme: "red", font: "system", fontSize: touch ? 13 : 15, cursor: "block", blink: true,
-    renderer: "auto", scrollback: 10000, keys: "auto", copyOnSelect: false, autosave: true,
+    renderer: "auto", scrollback: 10000, keys: "auto", copyOnSelect: false, autosave: false,
   };
 }
 

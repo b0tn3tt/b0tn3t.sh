@@ -193,12 +193,27 @@ SAVED_AT = ("indexedDB.open('b0tn3t').onsuccess = (e) => { const r = e.target.re
             " r.onsuccess = () => arguments[0](r.result ? r.result.created : 0); }")
 
 
-def test_autosave_when_the_tab_is_hidden(page):
-    page.open()
-    page.run("echo autosaved > /root/auto.txt")
-    before = page.d.execute_async_script(SAVED_AT)
+def hide_tab(page):
     page.js("""Object.defineProperty(document, 'hidden', {value: true, configurable: true});
       document.dispatchEvent(new Event('visibilitychange'));""")
+
+
+def test_fresh_machine_on_every_visit_by_default(page):
+    page.open()
+    page.run("echo gone > /root/fresh.txt")
+    hide_tab(page)
+    time.sleep(5)
+    assert page.d.execute_async_script(SAVED_AT) == 0
+    page.open()
+    assert "No such file" in page.run("cat /root/fresh.txt")
+
+
+def test_autosave_when_the_tab_is_hidden(page):
+    page.open()
+    page.js("window.vm.settings.set('autosave', true)")
+    page.run("echo autosaved > /root/auto.txt")
+    before = page.d.execute_async_script(SAVED_AT)
+    hide_tab(page)
     WebDriverWait(page.d, 30).until(lambda d: d.execute_async_script(SAVED_AT) > before)
     page.open()
     assert page.run("cat /root/auto.txt").strip() == "autosaved"
