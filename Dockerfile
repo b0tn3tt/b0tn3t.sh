@@ -45,7 +45,7 @@ RUN --mount=type=cache,target=/etc/apk/cache,id=apk-i386,sharing=locked \
     apk add ccache=4.10.2-r0 \
       gcc=14.2.0-r4 make=4.4.1-r2 musl-dev=1.2.5-r12 linux-headers=6.6-r1 \
       binutils=2.43.1-r3 bc=1.07.1-r5 flex=2.6.4-r6 bison=3.8.2-r1 \
-      perl=5.40.4-r0 xz=5.8.4-r0 zstd=1.5.6-r2 python3=3.12.16-r0 \
+      perl=5.40.4-r0 xz=5.8.5-r0 zstd=1.6.0-r1 python3=3.12.16-r0 \
       bzip2=1.0.8-r6 diffutils=3.10-r0 findutils=4.10.0-r0
 ARG SOURCE_DATE_EPOCH
 ARG CCACHE_DISABLE=
